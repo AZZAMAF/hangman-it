@@ -152,10 +152,10 @@ function render() {
   });
   el.robotFace.classList.toggle('show', mistakes >= 1);
 
-  el.securityTitle.textContent = mistakes >= 4 ? 'BAHAYA: SERVER KRITIS' : mistakes ? 'SISTEM TERGANGGU' : 'SISTEM AMAN';
+  el.securityTitle.textContent = mistakes >= 4 ? 'KRITIS' : mistakes ? 'HATI-HATI' : 'AMAN';
   el.securityText.textContent = mistakes
     ? `${mistakes} kesalahan terdeteksi. Sisa ${MAX_MISTAKES - mistakes} nyawa.`
-    : 'Rak berjalan normal. Tebak hurufnya.';
+    : 'Belum ada salah. Tebak hurufnya.';
 
   document.querySelectorAll('.key').forEach(button => {
     const letter = button.dataset.letter;
@@ -203,7 +203,7 @@ function finish(win) {
   el.modal.classList.toggle('lose', !win);
   el.modalIcon.textContent = win ? '✓' : '×';
   el.modalEyebrow.textContent = win ? `+${gained} skor · streak ${state.streak}` : 'Streak direset';
-  el.modalTitle.textContent = win ? 'Server selamat!' : 'Server tumbang';
+  el.modalTitle.textContent = win ? 'Berhasil!' : 'Game over';
   el.modalWord.textContent = state.current.word;
   el.modalLabel.textContent = 'Apa itu?';
   el.modalMessage.textContent = state.current.hint;
@@ -211,7 +211,7 @@ function finish(win) {
   el.modalReset.textContent = 'Mulai ulang';
   el.modalReset.hidden = false;
   openModal('result');
-  announce(`${win ? 'Server selamat' : 'Server tumbang'}. Jawabannya ${state.current.word}.`);
+  announce(`${win ? 'Berhasil' : 'Game over'}. Jawabannya ${state.current.word}.`);
 }
 
 function showSummary() {
@@ -219,7 +219,7 @@ function showSummary() {
   el.modal.classList.remove('lose');
   el.modalIcon.textContent = '★';
   el.modalEyebrow.textContent = 'Sesi selesai';
-  el.modalTitle.textContent = `${state.wins} / ${state.order.length} server selamat`;
+  el.modalTitle.textContent = `${state.wins} / ${state.order.length} kata tertebak`;
   el.modalWord.textContent = `SKOR ${pad(state.score, 4)}`;
   el.modalLabel.textContent = 'Ringkasan';
   el.modalMessage.textContent = state.score >= high && state.score > 0

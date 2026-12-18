@@ -87,8 +87,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ok); outline-of
 .pip { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px rgba(63, 185, 80, .6); }
 .pip.lost { background: var(--bad); box-shadow: 0 0 6px rgba(248, 81, 73, .6); }
 
-/* Rak server */
-.rack-wrap {
+/* Orang hangman */
+.figure-wrap {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   height: 300px;
   margin: 16px 0;
   display: grid;
@@ -96,56 +97,64 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ok); outline-of
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
-  transition: border-color .3s;
+  transition: border-color .3s ease;
 }
-.visual-panel:has([data-part="3"].show) .rack-wrap { border-color: rgba(248, 81, 73, .4); }
-.rack-wrap svg { width: 100%; height: 100%; max-width: 300px; }
+.figure-wrap svg { width: 100%; height: 100%; max-width: 300px; overflow: visible; }
 
-.rack-shadow { fill: #000; opacity: .45; }
-.rack-foot { fill: #1A2330; }
-.rack-body { fill: var(--panel); stroke: #2B3A4C; stroke-width: 2; }
-.rack-cap { fill: #1A2330; stroke: #2B3A4C; stroke-width: 1.5; }
-.unit-face { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
-.led { fill: var(--ok); filter: drop-shadow(0 0 2px var(--ok)); }
-.slot { fill: var(--border); }
-.vent { stroke: var(--border); stroke-width: 2; stroke-linecap: round; }
+.gallows path { fill: none; stroke: #2B3A4C; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rope { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
 
-.bodypart { opacity: 0; transition: opacity .35s ease; }
+/* Ayunan & sentakan berporos di ujung atas tali */
+.jolt, .rig { transform-box: view-box; transform-origin: 160px 30px; }
+.rig { animation: sway 3.2s ease-in-out infinite alternate; }
+
+/* Bagian badan "digambar" dengan stroke-dashoffset (pathLength = 1) */
+.figure {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .38s var(--ease-out), stroke .3s ease;
+}
+.bodypart { opacity: 0; transition: opacity .12s ease; }
 .bodypart.show { opacity: 1; }
+.bodypart.show .figure { stroke-dashoffset: 0; }
 
-.smoke { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; opacity: .45; }
-.smoke-thin { stroke-width: 3; opacity: .3; }
-.bodypart.show .smoke { animation: drift 3s ease-in-out infinite; }
-
-.led-warn { fill: var(--warn); filter: drop-shadow(0 0 3px var(--warn)); }
-.led-bad { fill: var(--bad); filter: drop-shadow(0 0 3px var(--bad)); }
-.unit-alert { fill: none; stroke: var(--bad); stroke-width: 1.5; opacity: .6; }
-.screen-warn { fill: rgba(240, 180, 41, .25); stroke: var(--warn); stroke-width: 1; }
-.rack-alert { fill: none; stroke: var(--bad); stroke-width: 2; opacity: .7; }
-
-.flame { fill: var(--bad); }
-.flame-core { fill: var(--warn); }
-.fire-glow { fill: var(--bad); opacity: .14; }
-.bodypart.show .flame, .bodypart.show .flame-core {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: flicker .6s ease-in-out infinite alternate;
-}
-.bodypart.show .flame-core { animation-duration: .45s; }
-
-.face { opacity: 0; transition: opacity .3s; }
+.face { fill: var(--text); stroke: var(--text); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity .25s ease .2s, fill .3s ease, stroke .3s ease; }
+.face path { fill: none; }
 .face.show { opacity: 1; }
-.warn-tri { fill: rgba(240, 180, 41, .15); stroke: var(--warn); stroke-width: 1.5; stroke-linejoin: round; }
-.warn-mark { stroke: var(--warn); stroke-width: 2; stroke-linecap: round; }
+.eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s ease-in-out infinite; }
 
-/* Tahap 6: server down */
-.down-bg { fill: var(--bg); }
-.down-foot { fill: #141A22; }
-.down-body { fill: #0E131A; stroke: rgba(248, 81, 73, .5); stroke-width: 2; }
-.down-cap { fill: #141A22; stroke: rgba(248, 81, 73, .4); stroke-width: 1.5; }
-.down-line { stroke: #161D27; stroke-width: 2; }
-.down-screen { fill: rgba(248, 81, 73, .12); stroke: var(--bad); stroke-width: 1.5; }
-.down-text { fill: var(--bad); font: 700 11px var(--mono); letter-spacing: .12em; text-anchor: middle; }
+.dead-face {
+  fill: none;
+  stroke: var(--bad);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .4s var(--ease-out) .25s;
+}
+.bodypart.show .dead-face { stroke-dashoffset: 0; }
+
+/* Sentakan tiap salah: nama keyframe beda per tahap supaya animasinya mulai ulang */
+.figure-wrap:has([data-part="1"].show) .jolt { animation: jolt1 .7s ease-out; }
+.figure-wrap:has([data-part="2"].show) .jolt { animation: jolt2 .7s ease-out; }
+.figure-wrap:has([data-part="3"].show) .jolt { animation: jolt3 .7s ease-out; }
+.figure-wrap:has([data-part="4"].show) .jolt { animation: jolt4 .7s ease-out; }
+.figure-wrap:has([data-part="5"].show) .jolt { animation: jolt5 .7s ease-out; }
+.figure-wrap:has([data-part="6"].show) .jolt { animation: jolt6 .9s ease-out; }
+
+/* Warna figur ikut tingkat bahaya: kuning mulai salah ke-4, merah saat kalah */
+.visual-panel:has([data-part="4"].show) .figure { stroke: var(--warn); }
+.visual-panel:has([data-part="4"].show) .face { fill: var(--warn); stroke: var(--warn); }
+.visual-panel:has([data-part="4"].show) .figure-wrap { border-color: rgba(240, 180, 41, .35); }
+.visual-panel:has([data-part="6"].show) .figure { stroke: var(--bad); }
+.visual-panel:has([data-part="6"].show) .face { opacity: 0; transition-delay: 0s; }
+.visual-panel:has([data-part="6"].show) .figure-wrap { border-color: rgba(248, 81, 73, .5); }
+/* Kalah: ayunan melambat dan lebih lebar, lemas */
+.visual-panel:has([data-part="6"].show) .rig { animation: sway-dead 4.5s ease-in-out infinite alternate; }
 
 .lives-row { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
 .stage-hint { font: 11px var(--mono); }
@@ -351,19 +360,29 @@ footer {
 .modal.lose h2 { color: var(--bad); }
 
 @keyframes pop { 50% { transform: scale(1.15); } }
-@keyframes drift { 50% { transform: translateY(-3px); opacity: .25; } }
-@keyframes flicker { to { transform: scaleY(.88) scaleX(1.05); } }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes sway-dead { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes jolt1 { 0% { transform: rotate(0); } 18% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+@keyframes jolt2 { 0% { transform: rotate(0); } 18% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+@keyframes jolt3 { 0% { transform: rotate(0); } 18% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+@keyframes jolt4 { 0% { transform: rotate(0); } 18% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+@keyframes jolt5 { 0% { transform: rotate(0); } 18% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+@keyframes jolt6 { 0% { transform: rotate(0); } 18% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 62% { transform: rotate(-2deg); } 82% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
 @keyframes pulse { 50% { opacity: .45; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Tetap jelas tanpa gerakan: bagian badan muncul pakai fade singkat */
+  .bodypart { transition: opacity .2s ease !important; }
+  .figure, .dead-face { stroke-dashoffset: 0; }
 }
 
 @media (max-width: 760px) {
   .shell { width: min(560px, calc(100% - 24px)); }
   .game-grid { grid-template-columns: 1fr; gap: 12px; padding: 12px 0; }
   .panel { padding: 16px; }
-  .rack-wrap { height: 210px; margin: 12px 0; }
+  .figure-wrap { height: 210px; margin: 12px 0; }
   .word { min-height: 64px; margin: 16px 0; gap: 6px; }
   .letter { flex-basis: 30px; height: 40px; font-size: 20px; }
   .keyboard { gap: 4px; }

@@ -1,6 +1,6 @@
 # Hangman IT — Night-Shift Server Room
 
-Game tebak istilah IT bergaya hangman. Setiap tebakan salah bikin rak server makin rusak: asap, LED merah, api, sampai **SERVER DOWN** di kesalahan ke-6.
+Game tebak istilah IT bergaya hangman. Setiap tebakan salah memunculkan satu bagian badan orang hangman. Kesalahan ke-6 berarti game over.
 
 ## Cara main
 
@@ -17,6 +17,6 @@ Game tebak istilah IT bergaya hangman. Setiap tebakan salah bikin rak server mak
 
 ## Isi
 
-- `index.html` — struktur halaman dan SVG rak server (7 tahap)
+- `index.html` — struktur halaman dan SVG orang hangman (7 tahap)
 - `style.css` — tampilan
 - `script.js` — bank kata dan logika game

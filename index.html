@@ -23,7 +23,7 @@
       </div>
     </header>
 
-    <div class="critical-banner" role="status">⚠ Satu salah lagi, server tumbang</div>
+    <div class="critical-banner" role="status">⚠ Satu salah lagi, kamu kalah</div>
 
     <section class="game-grid">
       <article class="panel visual-panel">
@@ -32,102 +32,47 @@
           <span class="lives"><span id="lifePips" class="pips"></span><span id="lifeLabel">NYAWA 06</span></span>
         </div>
 
-        <div class="rack-wrap">
-          <svg id="hangman" viewBox="0 0 240 250" role="img" aria-label="Rak server: makin banyak salah, makin rusak">
-            <!-- State 0: rak sehat -->
-            <g class="rack">
-              <ellipse cx="120" cy="237" rx="70" ry="5" class="rack-shadow"/>
-              <rect x="72" y="226" width="14" height="8" rx="1" class="rack-foot"/>
-              <rect x="154" y="226" width="14" height="8" rx="1" class="rack-foot"/>
-              <rect x="64" y="64" width="112" height="164" rx="6" class="rack-body"/>
-              <rect x="60" y="58" width="120" height="10" rx="3" class="rack-cap"/>
-              <g class="unit" transform="translate(0 76)">
-                <rect x="74" width="92" height="28" rx="3" class="unit-face"/>
-                <circle cx="84" cy="9" r="3" class="led"/><circle cx="84" cy="19" r="3" class="led"/>
-                <rect x="94" y="8" width="40" height="4" rx="1" class="slot"/><rect x="94" y="16" width="28" height="4" rx="1" class="slot"/>
-                <path d="M144 8h14M144 13h14M144 18h14" class="vent"/>
-              </g>
-              <g class="unit" transform="translate(0 112)">
-                <rect x="74" width="92" height="28" rx="3" class="unit-face"/>
-                <circle cx="84" cy="9" r="3" class="led"/><circle cx="84" cy="19" r="3" class="led"/>
-                <rect x="94" y="8" width="40" height="4" rx="1" class="slot"/><rect x="94" y="16" width="28" height="4" rx="1" class="slot"/>
-                <path d="M144 8h14M144 13h14M144 18h14" class="vent"/>
-              </g>
-              <g class="unit" transform="translate(0 148)">
-                <rect x="74" width="92" height="28" rx="3" class="unit-face"/>
-                <circle cx="84" cy="9" r="3" class="led"/><circle cx="84" cy="19" r="3" class="led"/>
-                <rect x="94" y="8" width="40" height="4" rx="1" class="slot"/><rect x="94" y="16" width="28" height="4" rx="1" class="slot"/>
-                <path d="M144 8h14M144 13h14M144 18h14" class="vent"/>
-              </g>
-              <g class="unit" transform="translate(0 184)">
-                <rect x="74" width="92" height="28" rx="3" class="unit-face"/>
-                <circle cx="84" cy="9" r="3" class="led"/><circle cx="84" cy="19" r="3" class="led"/>
-                <rect x="94" y="8" width="40" height="4" rx="1" class="slot"/><rect x="94" y="16" width="28" height="4" rx="1" class="slot"/>
-                <path d="M144 8h14M144 13h14M144 18h14" class="vent"/>
-              </g>
+        <div class="figure-wrap">
+          <svg id="hangman" viewBox="0 0 240 250" role="img" aria-label="Orang hangman: setiap salah, satu bagian badan muncul">
+            <!-- Tiang gantungan (diam) -->
+            <g class="gallows">
+              <path d="M36 232H204"/>
+              <path d="M70 232V30H160"/>
+              <path d="M70 62L102 30"/>
             </g>
 
-            <!-- State 1: asap tipis -->
-            <g class="bodypart" data-part="1">
-              <path d="M150 56c-6-10 6-14 0-24c-5-8 4-14 2-20" class="smoke"/>
-            </g>
-            <!-- State 2: asap tebal + LED kuning -->
-            <g class="bodypart" data-part="2">
-              <path d="M100 56c-5-8 5-12 0-20c-4-7 3-11 1-17" class="smoke"/>
-              <path d="M126 54c-4-7 4-10 0-16" class="smoke smoke-thin"/>
-              <circle cx="84" cy="95" r="3" class="led-warn"/><circle cx="84" cy="121" r="3" class="led-warn"/>
-            </g>
-            <!-- State 3: LED merah -->
-            <g class="bodypart" data-part="3">
-              <circle cx="84" cy="85" r="3" class="led-bad"/><circle cx="84" cy="95" r="3" class="led-bad"/>
-              <circle cx="84" cy="121" r="3" class="led-bad"/><circle cx="84" cy="131" r="3" class="led-bad"/>
-              <circle cx="84" cy="157" r="3" class="led-bad"/>
-              <rect x="74" y="76" width="92" height="28" rx="3" class="unit-alert"/>
-              <rect x="74" y="112" width="92" height="28" rx="3" class="unit-alert"/>
-            </g>
-            <!-- State 4: api kecil -->
-            <g class="bodypart" data-part="4">
-              <path d="M96 60Q96 49 104 38Q112 49 112 60Z" class="flame"/>
-              <path d="M100 60Q100 54 104 48Q108 54 108 60Z" class="flame-core"/>
-              <circle cx="84" cy="167" r="3" class="led-bad"/>
-              <rect x="94" y="80" width="40" height="12" rx="1" class="screen-warn"/>
-            </g>
-            <!-- State 5: api besar -->
-            <g class="bodypart" data-part="5">
-              <ellipse cx="128" cy="58" rx="46" ry="22" class="fire-glow"/>
-              <path d="M111 60Q111 38 128 16Q145 38 145 60Z" class="flame"/>
-              <path d="M119 60Q119 46 128 32Q137 46 137 60Z" class="flame-core"/>
-              <path d="M140 60Q140 46 150 32Q160 46 160 60Z" class="flame"/>
-              <path d="M145 60Q145 52 150 44Q155 52 155 60Z" class="flame-core"/>
-              <circle cx="84" cy="193" r="3" class="led-bad"/><circle cx="84" cy="203" r="3" class="led-bad"/>
-              <rect x="64" y="64" width="112" height="164" rx="6" class="rack-alert"/>
-            </g>
+            <!-- jolt: sentakan tiap salah; rig: ayunan pelan di tali -->
+            <g class="jolt"><g class="rig">
+              <path d="M160 30V58" class="rope"/>
 
-            <!-- Tanda peringatan: muncul sejak salah pertama -->
-            <g id="robotFace" class="face">
-              <path d="M188 82L198 64L208 82Z" class="warn-tri"/>
-              <path d="M198 70v6M198 79v.5" class="warn-mark"/>
-            </g>
+              <!-- 1: kepala -->
+              <g class="bodypart" data-part="1"><circle cx="160" cy="76" r="18" pathLength="1" transform="rotate(-90 160 76)" class="figure"/></g>
+              <!-- 2: badan -->
+              <g class="bodypart" data-part="2"><path d="M160 94V158" pathLength="1" class="figure"/></g>
+              <!-- 3: tangan kiri -->
+              <g class="bodypart" data-part="3"><path d="M160 110L134 140" pathLength="1" class="figure"/></g>
+              <!-- 4: tangan kanan -->
+              <g class="bodypart" data-part="4"><path d="M160 110L186 140" pathLength="1" class="figure"/></g>
+              <!-- 5: kaki kiri -->
+              <g class="bodypart" data-part="5"><path d="M160 158L138 200" pathLength="1" class="figure"/></g>
 
-            <!-- State 6: SERVER DOWN (menutup semua lapisan sebelumnya) -->
-            <g class="bodypart" data-part="6">
-              <rect width="240" height="250" class="down-bg"/>
-              <ellipse cx="120" cy="237" rx="70" ry="5" class="rack-shadow"/>
-              <rect x="72" y="226" width="14" height="8" rx="1" class="down-foot"/>
-              <rect x="154" y="226" width="14" height="8" rx="1" class="down-foot"/>
-              <rect x="64" y="64" width="112" height="164" rx="6" class="down-body"/>
-              <rect x="60" y="58" width="120" height="10" rx="3" class="down-cap"/>
-              <path d="M74 80h92M74 112h92M74 184h92M74 210h92" class="down-line"/>
-              <rect x="78" y="128" width="84" height="40" rx="3" class="down-screen"/>
-              <text x="120" y="146" class="down-text">SERVER</text>
-              <text x="120" y="159" class="down-text">DOWN</text>
-              <path d="M118 56c-4-7 4-11 0-18" class="smoke smoke-thin"/>
-            </g>
+              <!-- Wajah: muncul bersama kepala -->
+              <g id="robotFace" class="face">
+                <circle cx="153" cy="73" r="2.2" class="eye"/><circle cx="167" cy="73" r="2.2" class="eye"/>
+                <path d="M153 86q7-4 14 0"/>
+              </g>
+
+              <!-- 6: kaki kanan + mata X (kalah) -->
+              <g class="bodypart" data-part="6">
+                <path d="M160 158L182 200" pathLength="1" class="figure"/>
+                <path d="M149 69l7 7M156 69l-7 7M164 69l7 7M171 69l-7 7M153 87h14" pathLength="1" class="dead-face"/>
+              </g>
+            </g></g>
           </svg>
         </div>
 
-        <div class="lives-row"><span>Kesehatan rak</span><span class="stage-hint">7 tahap: sehat → server down</span></div>
-        <div class="security-box"><span class="pulse-dot"></span><div><b id="securityTitle">SISTEM AMAN</b><small id="securityText">Rak berjalan normal. Tebak hurufnya.</small></div></div>
+        <div class="lives-row"><span>Sisa kesempatan</span><span class="stage-hint">6 salah = game over</span></div>
+        <div class="security-box"><span class="pulse-dot"></span><div><b id="securityTitle">AMAN</b><small id="securityText">Belum ada salah. Tebak hurufnya.</small></div></div>
       </article>
 
       <article class="panel play-panel">
@@ -152,7 +97,7 @@
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div id="modalIcon" class="modal-icon" aria-hidden="true">✓</div>
-      <h2 id="modalTitle">Server selamat!</h2>
+      <h2 id="modalTitle">Berhasil!</h2>
       <div class="eyebrow" id="modalEyebrow"></div>
       <div id="modalWord" class="modal-word"></div>
       <div class="modal-info"><small id="modalLabel" class="modal-label">Apa itu?</small><p id="modalMessage"></p></div>
